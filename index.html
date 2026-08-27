@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#eef4ea" />
+  <title>5 นาทีสงบ — Demo</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <section class="screen active" data-screen="welcome">
+      <div class="brand-mark">◌</div>
+      <p class="eyebrow">AI MEDITATION DEMO</p>
+      <h1>5 นาทีสงบ</h1>
+      <p class="lead">บอกเราว่าวันนี้คุณรู้สึกอย่างไร แล้วเราจะพาคุณกลับมาสงบในไม่กี่นาที</p>
+      <button class="primary" data-next="mood">เริ่มเลย</button>
+      <p class="translation">Tell us how you feel today and we’ll guide you back to calm in a few minutes.</p>
+    </section>
+
+    <section class="screen" data-screen="mood">
+      <button class="back" data-back="welcome">←</button>
+      <p class="eyebrow">CHECK-IN</p>
+      <h2>วันนี้คุณรู้สึกอย่างไร?</h2>
+      <p class="translation">How do you feel right now?</p>
+
+      <div class="choice-grid mood-grid">
+        <button class="choice" data-mood="stress">😰<span>เครียด</span><small>Stress</small></button>
+        <button class="choice" data-mood="overthinking">🧠<span>คิดมาก</span><small>Overthinking</small></button>
+        <button class="choice" data-mood="irritated">😡<span>หงุดหงิด</span><small>Irritated</small></button>
+        <button class="choice" data-mood="tired">😴<span>เหนื่อย</span><small>Tired</small></button>
+        <button class="choice" data-mood="sad">😔<span>เศร้า</span><small>Sad</small></button>
+        <button class="choice" data-mood="worried">💭<span>กังวล</span><small>Worried</small></button>
+      </div>
+
+      <div class="intensity-wrap hidden" id="intensityWrap">
+        <div class="row">
+          <span>ระดับความรู้สึก</span>
+          <strong id="intensityValue">5/10</strong>
+        </div>
+        <input id="intensity" type="range" min="1" max="10" value="5" />
+        <p class="translation">How intense is it?</p>
+        <button class="primary" data-next="variant">ต่อไป</button>
+      </div>
+    </section>
+
+    <section class="screen" data-screen="variant">
+      <button class="back" data-back="mood">←</button>
+      <p class="eyebrow">SOUND TEST</p>
+      <h2>เลือกประสบการณ์ที่อยากลอง</h2>
+      <p class="translation">Choose one version to test. The meditation script is the same; only the background sound changes.</p>
+
+      <div class="stack">
+        <button class="sound-card" data-variant="A">
+          <span class="icon">🗣️</span>
+          <span><strong>A — Voice only</strong><small>เสียงนำสมาธิอย่างเดียว</small></span>
+        </button>
+        <button class="sound-card" data-variant="B">
+          <span class="icon">💧</span>
+          <span><strong>B — Stream</strong><small>เสียงนำสมาธิ + เสียงลำธาร</small></span>
+        </button>
+        <button class="sound-card" data-variant="C">
+          <span class="icon">🌊</span>
+          <span><strong>C — Ocean</strong><small>เสียงนำสมาธิ + เสียงคลื่นทะเล</small></span>
+        </button>
+      </div>
+    </section>
+
+    <section class="screen" data-screen="player">
+      <button class="back" data-back="variant">←</button>
+      <p class="eyebrow">YOUR 5-MINUTE RESET</p>
+      <h2 id="sessionTitle">ผ่อนคลายความเครียด 5 นาที</h2>
+      <p id="sessionMeta" class="translation"></p>
+
+      <div class="player-card">
+        <div class="orb">◉</div>
+        <p id="soundLabel">Voice only</p>
+        <audio id="audioPlayer" controls preload="metadata">
+          <source id="audioSource" src="audio/voice-only.mp3" type="audio/mpeg">
+        </audio>
+        <p class="helper">Demo audio files can be replaced later without changing the app.</p>
+      </div>
+
+      <details class="script">
+        <summary>ดูสคริปต์การทำสมาธิ / View meditation script</summary>
+        <div id="scriptText"></div>
+      </details>
+
+      <button class="primary" id="finishMeditation">ฉันฟังเสร็จแล้ว / I finished</button>
+    </section>
+
+    <section class="screen" data-screen="feedback">
+      <p class="eyebrow">FEEDBACK</p>
+      <h2>ขอบคุณที่ทดลอง</h2>
+      <p class="translation">Thank you for testing the demo.</p>
+
+      <div class="feedback-summary" id="feedbackSummary"></div>
+
+      <a id="googleFormLink" class="primary link-button" href="#" target="_blank" rel="noopener">
+        Give feedback in English
+      </a>
+
+      <button class="secondary" id="restart">ลองอีกครั้ง / Try another version</button>
+
+      <div class="note">
+        <strong>For the owner:</strong>
+        <p>Replace the Google Form URL in <code>app.js</code>. You can optionally prefill mood, intensity and version using Google Forms prefilled links.</p>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
